@@ -3,840 +3,230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClarosMed | AI Safety, Healthcare Evaluation &amp; Public Health Infrastructure Governance</title>
-  <meta name="description" content="ClarosMed, a practice of Do Better Consulting LLC, delivers domain-grounded AI safety red-teaming, healthcare evaluation, and NY-PA infrastructure public-health governance." />
-  <meta property="og:title" content="ClarosMed | Do Better Consulting LLC" />
-  <meta property="og:description" content="Institutional AI safety red-teaming, behavioral health evaluation, and NY-PA regulated infrastructure public-health governance." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://clarosmed.org" />
+  <title>ClarosMed — Trust Is Infrastructure | Do Better Consulting LLC</title>
   <style>
     :root {
-      --obsidian: #080d16;
-      --obsidian-2: #101827;
-      --obsidian-3: #162135;
-      --gold: #c8a24d;
-      --gold-light: #e5cc8d;
-      --gold-dim: rgba(200, 162, 77, 0.28);
-      --bg: #f8fafc;
+      --bg: #f6f4ef;
       --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --ink: #18221e;
+      --muted: #4b5a53;
+      --accent: #1f4e43;
+      --accent-soft: #e6efec;
+      --border: #d8deda;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
     }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-
-    /* Top Bar */
-    .topbar {
-      background: #05080f;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      color: #94a3b8;
-      font-size: 0.76rem;
-      letter-spacing: 0.04em;
-      padding: 8px 0;
-    }
-    .topbar-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .topbar a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
-
-    /* Navigation */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(8, 13, 22, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--gold-dim);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 76px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-    }
-    .nav-emblem {
-      height: 44px;
-      width: 44px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid var(--gold-dim);
-      background: var(--obsidian-2);
-    }
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-name {
+    header {
+      background: var(--accent);
       color: #ffffff;
-      font-weight: 700;
-      font-size: 1.08rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      line-height: 1.1;
+      padding: 3.25rem 1.5rem;
     }
-    .brand-sub {
-      color: var(--gold-light);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 3px;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-    }
-    .nav-links a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--gold-light); }
-    .nav-cta {
-      background: var(--gold);
-      color: var(--obsidian) !important;
-      padding: 10px 18px;
-      border-radius: 6px;
-      font-weight: 700 !important;
-      font-size: 0.85rem !important;
-    }
-    .nav-cta:hover { background: var(--gold-light); }
-    .menu-btn {
-      display: none;
-      background: transparent;
-      border: 1px solid var(--gold-dim);
-      color: var(--gold-light);
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .mobile-menu {
-      display: none;
-      background: var(--obsidian-2);
-      border-bottom: 1px solid var(--gold-dim);
-      padding: 16px 24px 20px;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      padding: 6px 0;
-    }
-
-    /* Hero */
-    .hero {
-      background:
-        radial-gradient(circle at 85% 15%, rgba(200, 162, 77, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(30, 58, 138, 0.18) 0%, transparent 50%),
-        var(--obsidian);
-      color: #ffffff;
-      padding: 84px 0 76px;
-      border-bottom: 1px solid var(--gold-dim);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.32fr 0.68fr;
-      gap: 52px;
-      align-items: center;
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
     }
     .eyebrow {
-      display: inline-block;
-      color: var(--gold-light);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 18px;
-      border: 1px solid var(--gold-dim);
-      padding: 6px 13px;
-      border-radius: 4px;
-      background: rgba(200, 162, 77, 0.08);
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin-bottom: 0.5rem;
     }
-    .hero h1 {
-      font-size: 2.95rem;
-      line-height: 1.12;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 20px;
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: 2.25rem;
+      line-height: 1.2;
     }
-    .hero h1 span { color: var(--gold-light); }
-    .hero p {
-      color: #cbd5e1;
-      font-size: 1.07rem;
-      max-width: 640px;
-      margin-bottom: 30px;
+    .lead {
+      font-size: 1.1rem;
+      max-width: 780px;
+      opacity: 0.96;
+      margin: 0 0 1.25rem;
     }
-    .hero-actions {
+    .badge-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 0.6rem;
+      margin-bottom: 1.4rem;
     }
-    .btn-primary {
-      background: var(--gold);
-      color: var(--obsidian);
-      text-decoration: none;
-      font-weight: 700;
-      padding: 14px 26px;
-      border-radius: 6px;
-      font-size: 0.94rem;
-      transition: background 0.2s, transform 0.15s;
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    .cta-btn {
       display: inline-block;
-    }
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-    .btn-secondary {
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 14px 24px;
-      border-radius: 6px;
-      font-size: 0.94rem;
-      transition: border-color 0.2s, background 0.2s;
-      display: inline-block;
-    }
-    .btn-secondary:hover { border-color: var(--gold-light); background: rgba(255,255,255,0.04); }
-    .hero-panel {
-      background: rgba(16, 24, 39, 0.85);
-      border: 1px solid var(--gold-dim);
-      border-radius: 14px;
-      padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      text-align: center;
-    }
-    .hero-seal {
-      width: 100%;
-      max-width: 260px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-dim);
-      margin-bottom: 18px;
-    }
-    .panel-caption {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 6px;
-    }
-    .panel-meta {
-      font-size: 0.88rem;
-      color: #e2e8f0;
-      font-weight: 600;
-    }
-
-    /* Trust Strip */
-    .trust-strip {
-      background: var(--obsidian-2);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 28px 0;
-    }
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-    }
-    .trust-item {
-      border-left: 2px solid var(--gold);
-      padding-left: 16px;
-    }
-    .trust-val {
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 1.06rem;
-    }
-    .trust-label {
-      color: #94a3b8;
-      font-size: 0.82rem;
-      margin-top: 3px;
-    }
-
-    /* Sections */
-    section { padding: 80px 0; }
-    .alt-bg {
       background: #ffffff;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .section-head { margin-bottom: 38px; max-width: 760px; }
-    .section-kicker {
-      color: #947122;
+      color: var(--accent);
       font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
+      text-decoration: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
     }
-    .section-head h2 {
-      font-size: 2.05rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      color: var(--ink);
+    main {
+      padding: 2.5rem 1.5rem 3.5rem;
     }
-    .section-head p { color: var(--muted); font-size: 1.02rem; }
-
-    /* Interactive Practice Switcher */
-    .tab-bar {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: #e2e8f0;
-      padding: 6px;
-      border-radius: 10px;
-      margin-bottom: 34px;
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
     }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: #334155;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 11px 20px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.2s;
+    h2 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 1.35rem;
     }
-    .tab-btn.active {
-      background: var(--obsidian);
-      color: var(--gold-light);
-      box-shadow: 0 4px 12px rgba(8, 13, 22, 0.22);
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* Cards */
-    .grid-3 {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
     }
     .card {
-      background: var(--surface);
+      background: var(--accent-soft);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--obsidian);
       border-radius: 10px;
-      padding: 28px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-      display: flex;
-      flex-direction: column;
-    }
-    .card-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #947122;
-      margin-bottom: 8px;
+      padding: 1.1rem;
     }
     .card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 10px;
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
       color: var(--ink);
     }
-    .card p {
-      font-size: 0.93rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-    .card ul {
-      list-style: none;
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      margin-top: auto;
-    }
-    .card li {
-      font-size: 0.87rem;
-      color: #334155;
-      padding: 4px 0 4px 16px;
-      position: relative;
-    }
-    .card li::before {
-      content: "▪";
-      color: var(--gold);
-      position: absolute;
-      left: 0;
-    }
-
-    /* Engagement Models */
-    .engage-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-    }
-    .engage-card.featured {
-      background: var(--obsidian);
-      color: #ffffff;
-      border: 1px solid var(--gold-dim);
-    }
-    .engage-card.featured p { color: #cbd5e1; }
-    .engage-num {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.1em;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-    .engage-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
-    .engage-card p { font-size: 0.89rem; color: var(--muted); }
-
-    /* Track Record */
-    .record-grid {
-      display: grid;
-      grid-template-columns: 1.22fr 0.78fr;
-      gap: 28px;
-      align-items: start;
-    }
-    .record-list { display: flex; flex-direction: column; gap: 16px; }
-    .record-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--gold);
-      border-radius: 10px;
-      padding: 22px 24px;
-    }
-    .record-item h3 { font-size: 1.04rem; margin-bottom: 6px; }
-    .record-item p { font-size: 0.92rem; color: var(--muted); }
-    .ref-box {
-      background: var(--obsidian);
-      color: #ffffff;
-      border: 1px solid var(--gold-dim);
-      border-radius: 12px;
-      padding: 32px;
-    }
-    .ref-box h3 { color: var(--gold-light); font-size: 1.2rem; margin-bottom: 12px; }
-    .ref-box p { color: #cbd5e1; font-size: 0.93rem; margin-bottom: 16px; }
-    .ref-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .ref-tag {
+    .tag {
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--gold-light);
-      background: rgba(200, 162, 77, 0.12);
-      border: 1px solid var(--gold-dim);
-      padding: 6px 12px;
-      border-radius: 4px;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
     }
-
-    /* Leadership */
-    .leader-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 34px;
-      display: grid;
-      grid-template-columns: 1.4fr 0.6fr;
-      gap: 32px;
-      align-items: center;
+    ul {
+      margin: 0.5rem 0 0;
+      padding-left: 1.2rem;
     }
-    .leader-role {
-      color: #947122;
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 6px;
+    li {
+      margin-bottom: 0.4rem;
     }
-    .leader-card h3 { font-size: 1.5rem; margin-bottom: 12px; }
-    .leader-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
-    .cred-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      color: #334155;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-    .direct-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
-    }
-    .direct-box h4 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #947122;
-      margin-bottom: 12px;
-    }
-    .direct-line {
-      font-size: 0.92rem;
-      color: var(--ink);
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-    .direct-line a { color: var(--ink); text-decoration: none; }
-    .direct-line a:hover { color: #947122; }
-
-    /* CTA & Footer */
-    .cta-section {
-      background:
-        radial-gradient(circle at top left, #172438 0%, var(--obsidian) 65%);
-      color: #ffffff;
-      padding: 72px 0;
-      border-top: 1px solid var(--gold-dim);
-    }
-    .cta-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-    }
-    .cta-box h2 { font-size: 1.95rem; margin-bottom: 10px; }
-    .cta-box p { color: #cbd5e1; max-width: 620px; font-size: 1rem; }
-    .cta-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
     footer {
-      background: #05080f;
-      color: #94a3b8;
-      padding: 28px 0;
-      font-size: 0.83rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    @media (max-width: 920px) {
-      .hero-grid, .grid-3, .grid-4, .trust-grid, .record-grid, .leader-card { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .menu-btn { display: inline-block; }
-      .hero h1 { font-size: 2.15rem; }
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 1.5rem;
     }
   </style>
 </head>
 <body>
-
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div>Do Better Consulting LLC · New York Registered · W-9 &amp; NDA Ready</div>
-      <div>Direct Principal Line: <a href="tel:5703098752">570-309-8752</a> &nbsp;|&nbsp; <a href="mailto:zughbieh@gmail.com">zughbieh@gmail.com</a></div>
-    </div>
-  </div>
-
-  <nav>
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <img src="logo.png" alt="ClarosMed Emblem" class="nav-emblem" onerror="this.style.display='none'" />
-        <div class="brand-text">
-          <span class="brand-name">ClarosMed</span>
-          <span class="brand-sub">A Practice of Do Better Consulting LLC</span>
-        </div>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">ClarosMed • Do Better Consulting LLC</div>
+      <h1>Trust Is Infrastructure.</h1>
+      <p class="lead">
+        Independent governance reviews, emergency evaluations, and community-transition planning for
+        organizations navigating infrastructure buildouts, public health, and AI adoption across NY, PA,
+        VA, OH, and enterprise environments.
+      </p>
+      <div class="badge-row">
+        <span class="badge">Pricing: TBD Upon Evaluation / 10-Min Scope Preview</span>
+        <span class="badge">Terms: 100% Upfront &amp; Non-Contingent</span>
+        <span class="badge">Independent &amp; Non-Spin</span>
+      </div>
+      <a class="cta-btn" href="mailto:khaleel@clarosmed.org?subject=10-Minute%20Scope%20Preview%20%E2%80%94%20ClarosMed">
+        Request a 10-Minute Scope Preview
       </a>
-      <div class="nav-links">
-        <a href="#practices">Practices</a>
-        <a href="#engagements">Engagements</a>
-        <a href="#track-record">Track Record</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#contact" class="nav-cta">Request Briefing</a>
-      </div>
-      <button class="menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('open')">Menu</button>
-    </div>
-    <div id="mobileMenu" class="mobile-menu">
-      <a href="#practices" onclick="this.parentElement.classList.remove('open')">Practices</a>
-      <a href="#engagements" onclick="this.parentElement.classList.remove('open')">Engagements</a>
-      <a href="#track-record" onclick="this.parentElement.classList.remove('open')">Track Record</a>
-      <a href="#leadership" onclick="this.parentElement.classList.remove('open')">Leadership</a>
-      <a href="#contact" onclick="this.parentElement.classList.remove('open')">Request Briefing</a>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">Institutional AI Safety · Public Health &amp; Infrastructure Governance</div>
-        <h1>Domain-Grounded Risk Intelligence for <span>Regulated AI &amp; Critical Infrastructure.</span></h1>
-        <p>ClarosMed—the advisory practice of Do Better Consulting LLC—partners with frontier AI labs, healthcare enterprises, and NY–PA infrastructure developers to eliminate high-stakes failure modes before deployment, regulatory review, or town-board votes.</p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn-primary">Initiate Executive Briefing</a>
-          <a href="#practices" class="btn-secondary">Explore Both Practices</a>
-        </div>
-      </div>
-      <div class="hero-panel">
-        <img src="logo.png" alt="ClarosMed Institutional Seal" class="hero-seal" onerror="this.style.display='none'" />
-        <div class="panel-caption">Dual-Domain Advisory Architecture</div>
-        <div class="panel-meta">Healthcare AI Safety &amp; NY–PA Public Health Governance</div>
-      </div>
     </div>
   </header>
 
-  <div class="trust-strip">
-    <div class="container trust-grid">
-      <div class="trust-item">
-        <div class="trust-val">$18M+ Enterprise</div>
-        <div class="trust-label">Hospital &amp; National Account Closing Pedigree</div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-val">MPH · Poli Sci</div>
-        <div class="trust-label">Graduate Public Health, Pre-Genetic &amp; Policy Depth</div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-val">23-Zone NY–PA Radar</div>
-        <div class="trust-label">Live County Sentiment &amp; Municipal Intelligence</div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-val">US LLC · NDA-Ready</div>
-        <div class="trust-label">Direct Principal Accountability &amp; Verified References</div>
-      </div>
-    </div>
-  </div>
+  <main class="wrap">
+    <section id="vision-mission">
+      <h2>Vision, Mission &amp; Operating Standard</h2>
+      <p>
+        Technology adoption, grid and infrastructure expansion, and operational shifts often outpace
+        stakeholder trust, public-health clarity, and governance capacity. ClarosMed—operated by
+        <strong>Do Better Consulting LLC</strong> and led by <strong>Khaleel Zughbieh, MPH</strong>—delivers
+        straight, independent evaluation without spin.
+      </p>
+      <ul>
+        <li><strong>Tailored &amp; Negotiable Scopes:</strong> Every engagement is shaped to actual risk, timeline, and decision needs, with pricing determined upon evaluation / a 10-minute scope preview.</li>
+        <li><strong>100% Upfront &amp; Non-Contingent Billing:</strong> Fees are never tied to votes, permits, approvals, or political/PR outcomes.</li>
+        <li><strong>Deal-Breaker Charter:</strong> Ongoing oversight requires alignment on independent accountability and non-spin integrity.</li>
+      </ul>
+    </section>
 
-  <section id="practices">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Core Advisory Practices</div>
-        <h2>Two Regulated Frontiers. One Evidence-Based Standard.</h2>
-        <p>Select your sector below to review how our principal-led specialist pods de-risk high-scrutiny deployments.</p>
+    <section id="emergency-ahod">
+      <h2>24-Hour &amp; 72-Hour Emergency AHOD Evaluations &amp; Action Plans</h2>
+      <p>
+        When acute friction hits—sudden votes, moratorium moves, public pushback, urgent filings, or
+        high-stakes operational breakdowns—waiting weeks costs clarity and credibility.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <div class="tag">IMMEDIATE FLASHPOINT • PRICING TBD UPON EVALUATION</div>
+          <h3>24-Hour Emergency AHOD Evaluation &amp; Action Plan</h3>
+          <p>
+            Rapid same-day/overnight crisis triage to map immediate exposure, stakeholder flashpoints,
+            and a concrete 24-to-72-hour stabilization and action plan.
+          </p>
+        </div>
+        <div class="card">
+          <div class="tag">RAPID SPRINT • PRICING TBD UPON EVALUATION</div>
+          <h3>72-Hour Emergency AHOD Evaluation &amp; Action Plan</h3>
+          <p>
+            Focused three-day assessment of public-health, governance, ratepayer/community, or
+            workflow risks paired with a sequenced action plan and clear next-step options.
+          </p>
+        </div>
       </div>
+    </section>
 
-      <div class="tab-bar" role="tablist">
-        <button class="tab-btn active" onclick="switchTab('ai', this)">I. AI Safety &amp; Healthcare Evaluation (ClarosMed)</button>
-        <button class="tab-btn" onclick="switchTab('infra', this)">II. NY–PA Infrastructure &amp; Public Health Governance</button>
+    <section id="services">
+      <h2>Full Engagement Ladder</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="tag">PRICING TBD UPON EVALUATION</div>
+          <h3>24-Hr &amp; 72-Hr Emergency AHOD</h3>
+          <p>Urgent evaluation and actionable response plan for active operational or public friction.</p>
+        </div>
+        <div class="card">
+          <div class="tag">DIAGNOSTIC WEDGE • TBD / SCOPED ON PREVIEW</div>
+          <h3>Executive Trust, Risk &amp; Opportunity Diagnostic</h3>
+          <p>Structured leadership review of governance gaps, trust risks, and practical transition paths.</p>
+        </div>
+        <div class="card">
+          <div class="tag">PRICING TBD UPON EVALUATION</div>
+          <h3>Phase 1 Independent Audit &amp; Retainers</h3>
+          <p>Deep-dive independent audits and ongoing strategic retainers gated by the Deal-Breaker Charter.</p>
+        </div>
       </div>
+    </section>
 
-      <!-- Practice I: AI Safety & Healthcare -->
-      <div id="tab-ai" class="tab-panel active">
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-tag">Adversarial Testing</div>
-            <h3>Behavioral Health &amp; Psychological Harm Red-Teaming</h3>
-            <p>Structured adversarial stress-testing of conversational and clinical-support models across high-vulnerability mental health and recovery scenarios.</p>
-            <ul>
-              <li>Crisis-escalation &amp; refusal boundary auditing</li>
-              <li>Eating disorder &amp; recovery-enabling detection</li>
-              <li>DBT, CBT &amp; ACT therapeutic alignment review</li>
-              <li>Severity tagging against incident taxonomies</li>
-            </ul>
-          </div>
-          <div class="card">
-            <div class="card-tag">Rubric Precision</div>
-            <h3>Public Health &amp; Biomedical Rubric Evaluation</h3>
-            <p>High-consistency grading, hallucination detection, and evidence-backed golden-response authoring for regulated biomedical datasets.</p>
-            <ul>
-              <li>Multi-page rubric execution &amp; drift auditing</li>
-              <li>Inter-rater calibration &amp; dispute adjudication</li>
-              <li>Pre-genetic &amp; population-health accuracy checks</li>
-              <li>Structured remediation rationales for RLHF</li>
-            </ul>
-          </div>
-          <div class="card">
-            <div class="card-tag">Enterprise Workflows</div>
-            <h3>Payer, Coverage &amp; Clinical Operations Audits</h3>
-            <p>Real-world validation of AI systems touching US health plan logic, hospital clinical communications, and vulnerable patient care transitions.</p>
-            <ul>
-              <li>ACA Marketplace, Medicare &amp; employer plan logic</li>
-              <li>Care-transition &amp; patient navigation accuracy</li>
-              <li>Hospital nurse-call &amp; clinical workflow checks</li>
-              <li>Policy-hallucination &amp; compliance screening</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Practice II: NY-PA Infrastructure & Public Health Governance -->
-      <div id="tab-infra" class="tab-panel">
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-tag">Proprietary Intelligence</div>
-            <h3>NY–PA County Hotspot &amp; Sentiment Radar</h3>
-            <p>Automated tracking across 23 Central NY, Finger Lakes, Western NY, Capital Region, Hudson Valley, and Pennsylvania corridors before hearings harden.</p>
-            <ul>
-              <li>Early-warning town board &amp; moratorium tracking</li>
-              <li>Precinct-level watershed &amp; ratepayer clustering</li>
-              <li>Live executive hotspot dossiers for leadership</li>
-              <li>Pre-open-house Q&amp;A and risk heat-mapping</li>
-            </ul>
-          </div>
-          <div class="card">
-            <div class="card-tag">Public Health Translation</div>
-            <h3>Watershed, Acoustic &amp; EO 62 Readiness</h3>
-            <p>MPH-led scientific communication translating closed-loop cooling, acoustic mitigation, and air-quality facts for skeptical host communities.</p>
-            <ul>
-              <li>NY Executive Order 62 &amp; DPS GEIS readiness</li>
-              <li>6 NYCRR Parts 601/602 water-optics briefs</li>
-              <li>Finger Lakes &amp; Susquehanna watershed alignment</li>
-              <li>Credible Upstate NY native stakeholder facilitation</li>
-            </ul>
-          </div>
-          <div class="card">
-            <div class="card-tag">Community Alignment</div>
-            <h3>Host-Community Benefit &amp; Prime Teaming</h3>
-            <p>Turnkey Community Benefit Agreements aligned with ESD's Community Investment Framework—delivered directly or as a subcontractor pod for engineering primes.</p>
-            <ul>
-              <li>K–12 STEM &amp; clinical ergonomics school programs</li>
-              <li>BOCES workforce &amp; apprenticeship alignment</li>
-              <li>White-label subcontractor pods for EPC &amp; SEQRA firms</li>
-              <li>Transparent public reporting &amp; coalition building</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="engagements" class="alt-bg">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Engagement Architecture</div>
-        <h2>Structured for Rapid Enterprise Deployment</h2>
-        <p>Every engagement is scoped under clear deliverables, strict confidentiality, and direct principal oversight.</p>
-      </div>
-      <div class="grid-4">
-        <div class="engage-card">
-          <div class="engage-num">01 / Entry Wedge</div>
-          <h3>10-Day Live Hotspot Diagnostic</h3>
-          <p>Rapid county-level sentiment audit, top-10 town-hall risk matrix, and MPH public-health counter-brief—100% credited toward Month 1 of an ongoing retainer.</p>
-        </div>
-        <div class="engage-card featured">
-          <div class="engage-num">02 / Flagship Retainer</div>
-          <h3>Multi-Site Governance Retainer</h3>
-          <p>Ongoing corridor intelligence, public-health translation, municipal stakeholder alignment, and Host-Community Benefit execution across NY and PA sites.</p>
-        </div>
-        <div class="engage-card">
-          <div class="engage-num">03 / Prime Teaming</div>
-          <h3>EPC &amp; SEQRA Subcontractor Pod</h3>
-          <p>White-labeled regional intelligence and community-alignment support bolting cleanly onto existing engineering, environmental, and land-use law firm MSAs.</p>
-        </div>
-        <div class="engage-card">
-          <div class="engage-num">04 / AI Evaluation</div>
-          <h3>Async AI Safety &amp; Red-Team Sprints</h3>
-          <p>US-based healthcare and behavioral-health model auditing, multi-page rubric execution, and inter-rater calibration for frontier AI labs and health-tech platforms.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="track-record">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Institutional Pedigree</div>
-        <h2>Proven Execution Across Healthcare, Enterprise &amp; Public Systems</h2>
-        <p>Our methodology is built on over a decade of high-stakes commercial execution, frontline clinical milieu work, and multi-state regulatory experience.</p>
-      </div>
-      <div class="record-grid">
-        <div class="record-list">
-          <div class="record-item">
-            <h3>Enterprise Health Systems &amp; Clinical Infrastructure (Hillrom / Baxter)</h3>
-            <p>Led enterprise clinical communication, nurse-call safety, and surgical-table calibration engagements across hospital executives, clinical leadership, IT, biomedical engineering, and procurement—closing a 10-year, $18M+ multi-hospital agreement.</p>
-          </div>
-          <div class="record-item">
-            <h3>National Payer &amp; Private-Exchange Operations (HealthPlan Services)</h3>
-            <p>Scaled a white-labeled digital private-exchange platform across 60–80 national employer, bank, credit union, and association accounts ($2M+ quarterly attainment), backed by former 48-state health plan licensure across employer, ACA Marketplace, and Medicare lines.</p>
-          </div>
-          <div class="record-item">
-            <h3>High-Acuity Behavioral Health Milieus (Eating Recovery Center &amp; Helio Health)</h3>
-            <p>Direct frontline collaboration with therapists and multidisciplinary care teams facilitating evidence-based DBT, CBT, and ACT groups, crisis-risk identification, care-transition navigation, and incident-aligned clinical documentation.</p>
-          </div>
-        </div>
-        <div class="ref-box">
-          <h3>Enterprise Vetting &amp; Procurement Readiness</h3>
-          <p><strong>ClarosMed</strong> operates as an independent advisory practice of <strong>Do Better Consulting LLC</strong> (New York). We maintain strict confidentiality across client models, regulatory dockets, and municipal negotiations.</p>
-          <p><strong>Verified enterprise, clinical, and healthcare operations references are available upon request</strong> under NDA for AI labs, infrastructure developers, and prime engineering partners.</p>
-          <div class="ref-tags">
-            <span class="ref-tag">NY Registered LLC</span>
-            <span class="ref-tag">W-9 &amp; NDA Ready</span>
-            <span class="ref-tag">100% US-Based</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="leadership" class="alt-bg">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Practice Leadership</div>
-        <h2>Principal-Led Accountability</h2>
-      </div>
-      <div class="leader-card">
-        <div>
-          <div class="leader-role">Managing Principal · Do Better Consulting LLC &amp; ClarosMed</div>
-          <h3>Khaleel Zughbieh, MPH</h3>
-          <p>Born and raised in Central New York, Khaleel combines graduate public health training (MPH, Columbia Southern University), postgraduate pre-genetic counseling coursework (SCUHS), a BA in Political Science (SUNY Albany), frontline behavioral health leadership, and $18M+ enterprise healthcare systems execution.</p>
-          <div class="cred-pills">
-            <span class="pill">Master of Public Health (MPH)</span>
-            <span class="pill">SCUHS Pre-Genetic Counseling</span>
-            <span class="pill">BA Political Science (SUNY Albany)</span>
-            <span class="pill">DBT / CBT / ACT Facilitation</span>
-            <span class="pill">NYS Certified Provisional Peer Specialist</span>
-            <span class="pill">Former 48-State Health Plan Licensure</span>
-          </div>
-        </div>
-        <div class="direct-box">
-          <h4>Direct Executive Desk</h4>
-          <div class="direct-line">Phone: <a href="tel:5703098752">570-309-8752</a></div>
-          <div class="direct-line">Email: <a href="mailto:zughbieh@gmail.com">zughbieh@gmail.com</a></div>
-          <div class="direct-line">Base: Auburn &amp; Syracuse, NY</div>
-          <div class="direct-line">Coverage: NY–PA Corridor &amp; US Remote</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="cta-section">
-    <div class="container cta-box">
-      <div>
-        <h2>Initiate a Confidential Briefing</h2>
-        <p>Request our live NY–PA County Hotspot Snapshot, schedule an AI safety evaluation sprint, or discuss a prime subcontractor teaming agreement. Direct principal response within one business day.</p>
-      </div>
-      <div class="cta-buttons">
-        <a class="btn-primary" href="mailto:zughbieh@gmail.com?subject=Executive%20Briefing%20Request%20-%20ClarosMed%20%2F%20Do%20Better%20Consulting">Email Principal Desk</a>
-        <a class="btn-secondary" href="tel:5703098752">Call 570-309-8752</a>
-      </div>
-    </div>
-  </section>
+    <section id="dividend">
+      <h2>5-Pillar Community AI-Transition Dividend</h2>
+      <p>
+        Durable infrastructure and AI adoption require practical support for the people most affected
+        by transition—not just boardroom slides:
+      </p>
+      <ul>
+        <li><strong>1. Healthy Environment &amp; Stewardship:</strong> Attention to environmental, public-health, and community safeguards.</li>
+        <li><strong>2. Free AI Education &amp; Tools:</strong> Accessible learning resources for everyday practical use.</li>
+        <li><strong>3. Paid Local Internships &amp; Employment:</strong> Pathways to meaningful local work and skill building.</li>
+        <li><strong>4. Local Innovator Micro-Grants:</strong> Support for community-rooted problem solvers.</li>
+        <li><strong>5. Zero-Cost Human Navigators &amp; 24/7 Tutoring:</strong> Real human guidance and round-the-clock tutoring for aging and learning-curve neighbors.</li>
+      </ul>
+    </section>
+  </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div>&copy; 2026 ClarosMed (ClarosMed.org), a practice of Do Better Consulting LLC · New York. All rights reserved.</div>
-      <div>Verified references &amp; W-9 available upon request.</div>
-    </div>
+    ClarosMed • Do Better Consulting LLC • Contact: khaleel@clarosmed.org (backup: khaleel@clarosmed.org) • Updated: 2026-11-25 20:37 UTC
   </footer>
-
-  <script>
-    function switchTab(id, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + id).classList.add('active');
-      btn.classList.add('active');
-    }
-  </script>
-
 </body>
 </html>
