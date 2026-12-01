@@ -3,230 +3,338 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClarosMed — Trust Is Infrastructure | Do Better Consulting LLC</title>
+  <title>ClarosMed | Do Better Consulting LLC — AI, Infrastructure &amp; Public-Health Governance</title>
+  <meta name="description" content="Independent governance reviews, 24-hour and 72-hour emergency AHOD evaluations, and community-transition planning across AI adoption, data center and grid buildouts, and public health." />
   <style>
     :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --ink: #18221e;
-      --muted: #4b5a53;
-      --accent: #1f4e43;
-      --accent-soft: #e6efec;
-      --border: #d8deda;
+      --bg: #0b111a;
+      --surface: #121b28;
+      --surface-alt: #172233;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2dd4bf;
+      --border: rgba(148, 163, 184, 0.2);
+      --maxw: 1080px;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      background: var(--accent);
-      color: #ffffff;
-      padding: 3.25rem 1.5rem;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    header.topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 26, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 0;
     }
+    .brand { font-weight: 700; letter-spacing: 0.04em; font-size: 0.95rem; color: var(--text); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--border); }
     .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 0.8rem;
-      opacity: 0.92;
-      margin-bottom: 0.5rem;
+      color: var(--accent-2);
+      margin-bottom: 14px;
+      font-weight: 600;
     }
-    h1 {
-      margin: 0 0 0.75rem;
-      font-size: 2.25rem;
-      line-height: 1.2;
-    }
-    .lead {
-      font-size: 1.1rem;
-      max-width: 780px;
-      opacity: 0.96;
-      margin: 0 0 1.25rem;
-    }
-    .badge-row {
+    h1 { font-size: clamp(2.1rem, 4.4vw, 3.25rem); line-height: 1.15; margin-bottom: 18px; max-width: 24ch; }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 68ch; margin-bottom: 28px; }
+    .meta-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.4rem;
+      gap: 12px 24px;
+      font-size: 0.9rem;
+      color: var(--subtle);
+      margin-bottom: 30px;
     }
-    .badge {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-    }
-    .cta-btn {
+    .meta-strip strong { color: var(--text); font-weight: 600; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
       display: inline-block;
-      background: #ffffff;
-      color: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-      padding: 0.7rem 1.25rem;
+      padding: 12px 20px;
       border-radius: 8px;
+      font-weight: 600;
       font-size: 0.95rem;
+      border: 1px solid transparent;
     }
-    main {
-      padding: 2.5rem 1.5rem 3.5rem;
-    }
-    section {
+    .btn-primary { background: var(--accent); color: #061018; }
+    .btn-primary:hover { background: #7dd3fc; text-decoration: none; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); text-decoration: none; }
+
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.25; margin-bottom: 14px; }
+    .section-sub { color: var(--muted); max-width: 68ch; margin-bottom: 32px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.75rem;
-      margin-bottom: 1.5rem;
-    }
-    h2 {
-      margin-top: 0;
-      color: var(--accent);
-      font-size: 1.35rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-    .card {
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.1rem;
-    }
-    .card h3 {
-      margin: 0 0 0.4rem;
-      font-size: 1.05rem;
-      color: var(--ink);
+      padding: 24px;
     }
     .tag {
       display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 0.45rem;
+      margin-bottom: 10px;
     }
-    ul {
-      margin: 0.5rem 0 0;
-      padding-left: 1.2rem;
+    .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    ul.clean-list { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
+    ul.clean-list li { color: var(--muted); padding-left: 18px; position: relative; }
+    ul.clean-list li::before {
+      content: "•";
+      color: var(--accent-2);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
     }
-    li {
-      margin-bottom: 0.4rem;
+    ul.clean-list strong { color: var(--text); }
+
+    .faq-list { display: grid; gap: 16px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
     }
+    .faq-item h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+
     footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      padding: 1.5rem;
+      padding: 44px 0 64px;
+      color: var(--subtle);
+      font-size: 0.9rem;
     }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .footer-grid strong { color: var(--text); display: block; margin-bottom: 6px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <div class="eyebrow">ClarosMed • Do Better Consulting LLC</div>
-      <h1>Trust Is Infrastructure.</h1>
-      <p class="lead">
-        Independent governance reviews, emergency evaluations, and community-transition planning for
-        organizations navigating infrastructure buildouts, public health, and AI adoption across NY, PA,
-        VA, OH, and enterprise environments.
-      </p>
-      <div class="badge-row">
-        <span class="badge">Pricing: TBD Upon Evaluation / 10-Min Scope Preview</span>
-        <span class="badge">Terms: 100% Upfront &amp; Non-Contingent</span>
-        <span class="badge">Independent &amp; Non-Spin</span>
-      </div>
-      <a class="cta-btn" href="mailto:khaleel@clarosmed.org?subject=10-Minute%20Scope%20Preview%20%E2%80%94%20ClarosMed">
-        Request a 10-Minute Scope Preview
-      </a>
+  <header class="topbar">
+    <div class="container nav-inner">
+      <div class="brand">CLAROSMED &bull; DO BETTER CONSULTING LLC</div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#standard">Operating Standard</a>
+        <a href="#sprints">24-Hr &amp; 72-Hr AHOD</a>
+        <a href="#ladder">Engagement Ladder</a>
+        <a href="#dividend">AI-Transition Dividend</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Scope Preview</a>
+      </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section id="vision-mission">
-      <h2>Vision, Mission &amp; Operating Standard</h2>
-      <p>
-        Technology adoption, grid and infrastructure expansion, and operational shifts often outpace
-        stakeholder trust, public-health clarity, and governance capacity. ClarosMed—operated by
-        <strong>Do Better Consulting LLC</strong> and led by <strong>Khaleel Zughbieh, MPH</strong>—delivers
-        straight, independent evaluation without spin.
-      </p>
-      <ul>
-        <li><strong>Tailored &amp; Negotiable Scopes:</strong> Every engagement is shaped to actual risk, timeline, and decision needs, with pricing determined upon evaluation / a 10-minute scope preview.</li>
-        <li><strong>100% Upfront &amp; Non-Contingent Billing:</strong> Fees are never tied to votes, permits, approvals, or political/PR outcomes.</li>
-        <li><strong>Deal-Breaker Charter:</strong> Ongoing oversight requires alignment on independent accountability and non-spin integrity.</li>
-      </ul>
-    </section>
-
-    <section id="emergency-ahod">
-      <h2>24-Hour &amp; 72-Hour Emergency AHOD Evaluations &amp; Action Plans</h2>
-      <p>
-        When acute friction hits—sudden votes, moratorium moves, public pushback, urgent filings, or
-        high-stakes operational breakdowns—waiting weeks costs clarity and credibility.
-      </p>
-      <div class="grid">
-        <div class="card">
-          <div class="tag">IMMEDIATE FLASHPOINT • PRICING TBD UPON EVALUATION</div>
-          <h3>24-Hour Emergency AHOD Evaluation &amp; Action Plan</h3>
-          <p>
-            Rapid same-day/overnight crisis triage to map immediate exposure, stakeholder flashpoints,
-            and a concrete 24-to-72-hour stabilization and action plan.
-          </p>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">AI Systems &bull; Compute &amp; Grid Infrastructure &bull; Public-Health Governance</span>
+        <h1>Trust Is Infrastructure.</h1>
+        <p class="lead">
+          Shipping production AI, compute clusters, and grid expansion at high velocity creates unmapped edge-case failures, human-in-the-loop bottlenecks, and stakeholder flashpoints right when capital and roadmaps lock in. ClarosMed delivers rapid, independent technical-human risk diagnostics and governance clarity across NY, PA, VA, OH, and enterprise environments.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Pricing:</strong> TBD Upon Evaluation / 10-Min Scope Preview</span>
+          <span><strong>Terms:</strong> 100% Upfront &amp; Non-Contingent</span>
+          <span><strong>Posture:</strong> Independent &amp; Non-Spin</span>
+          <span><strong>Updated:</strong> Dec. 2026</span>
         </div>
-        <div class="card">
-          <div class="tag">RAPID SPRINT • PRICING TBD UPON EVALUATION</div>
-          <h3>72-Hour Emergency AHOD Evaluation &amp; Action Plan</h3>
-          <p>
-            Focused three-day assessment of public-health, governance, ratepayer/community, or
-            workflow risks paired with a sequenced action plan and clear next-step options.
-          </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:khaleel@clarosmed.org?subject=10-Minute%20ClarosMed%20Scope%20Preview">Request a 10-Minute Scope Preview</a>
+          <a class="btn btn-secondary" href="#sprints">Explore 24-Hr &amp; 72-Hr Sprints</a>
         </div>
       </div>
     </section>
 
-    <section id="services">
-      <h2>Full Engagement Ladder</h2>
-      <div class="grid">
-        <div class="card">
-          <div class="tag">PRICING TBD UPON EVALUATION</div>
-          <h3>24-Hr &amp; 72-Hr Emergency AHOD</h3>
-          <p>Urgent evaluation and actionable response plan for active operational or public friction.</p>
+    <section id="standard">
+      <div class="container">
+        <span class="eyebrow">Vision, Mission &amp; Operating Standard</span>
+        <h2>Where Code, Compute &amp; Human Systems Collide</h2>
+        <p class="section-sub">
+          Model drift, agentic edge cases, latency trade-offs, power-corridor bottlenecks, and public-health or ratepayer friction rarely fail in isolation. Led by Khaleel Zughbieh, MPH, ClarosMed&mdash;operated by Do Better Consulting LLC&mdash;stress-tests the human, operational, and governance boundaries around high-speed technical systems without slowing engineering velocity.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">Tailored &amp; Negotiable Scopes</span>
+            <h3>Built Around Live Bottlenecks</h3>
+            <p>Every engagement is calibrated to actual system exposure, release or build timelines, and executive decision needs&mdash;scoped cleanly after a 10-minute alignment check.</p>
+          </div>
+          <div class="card">
+            <span class="tag">100% Upfront &amp; Non-Contingent</span>
+            <h3>Uncompromised Evaluation</h3>
+            <p>Fees are never tied to votes, permits, regulatory approvals, funding rounds, or PR narratives&mdash;so leadership receives candid risk signals rather than confirmation bias.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Deal-Breaker Charter</span>
+            <h3>Independent Accountability</h3>
+            <p>Ongoing oversight and independent audits are governed by our Deal-Breaker Charter, protecting empirical public-health, safety, and operational integrity over spin.</p>
+          </div>
         </div>
-        <div class="card">
-          <div class="tag">DIAGNOSTIC WEDGE • TBD / SCOPED ON PREVIEW</div>
-          <h3>Executive Trust, Risk &amp; Opportunity Diagnostic</h3>
-          <p>Structured leadership review of governance gaps, trust risks, and practical transition paths.</p>
+      </div>
+    </section>
+
+    <section id="sprints">
+      <div class="container">
+        <span class="eyebrow">Rapid Triage Without Slowing Shipping</span>
+        <h2>24-Hour &amp; 72-Hour Emergency AHOD Evaluations &amp; Action Plans</h2>
+        <p class="section-sub">
+          When acute friction hits&mdash;an AI rollout encountering edge-case failure modes or trust pushback, an urgent filing, a moratorium move, or a critical workflow breakdown&mdash;waiting weeks costs credibility and runway.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">Immediate Flashpoint &bull; Pricing TBD Upon Evaluation</span>
+            <h3>24-Hour Emergency AHOD Evaluation &amp; Action Plan</h3>
+            <p>
+              Same-day/overnight triage to map immediate blast radius, high-risk AI/workflow edge cases, and acute stakeholder flashpoints&mdash;delivering a concrete 24-to-72-hour stabilization and response plan.
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag">Rapid Sprint &bull; Pricing TBD Upon Evaluation</span>
+            <h3>72-Hour Emergency AHOD Evaluation &amp; Action Plan</h3>
+            <p>
+              Focused three-day diagnostic across AI safety/human-in-the-loop handoffs, public-health or ratepayer exposure, and operational bottlenecks&mdash;paired with a sequenced action plan and clear next steps.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <div class="tag">PRICING TBD UPON EVALUATION</div>
-          <h3>Phase 1 Independent Audit &amp; Retainers</h3>
-          <p>Deep-dive independent audits and ongoing strategic retainers gated by the Deal-Breaker Charter.</p>
+      </div>
+    </section>
+
+    <section id="ladder">
+      <div class="container">
+        <span class="eyebrow">Structured Progression</span>
+        <h2>Full Engagement Ladder</h2>
+        <p class="section-sub">
+          Start with a focused diagnostic wedge or emergency sprint, then expand only where clear technical, operational, or governance value warrants deeper oversight.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">Pricing TBD Upon Evaluation</span>
+            <h3>24-Hr &amp; 72-Hr Emergency AHOD</h3>
+            <p>Rapid red-team triage and actionable response plans for active AI, infrastructure, operational, or public-trust friction.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Diagnostic Wedge &bull; TBD / Scoped on Preview</span>
+            <h3>Executive Trust, Risk &amp; Opportunity Diagnostic</h3>
+            <p>Structured leadership review of model/system edge cases, governance blind spots, human adoption friction, and practical transition paths.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Pricing TBD Upon Evaluation</span>
+            <h3>Phase 1 Independent Audit &amp; Retainers</h3>
+            <p>Deep-dive independent audits and ongoing strategic/governance retainers gated by the Deal-Breaker Charter, alongside community continuum planning across crisis stabilization, step-down care, and education.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="dividend">
-      <h2>5-Pillar Community AI-Transition Dividend</h2>
-      <p>
-        Durable infrastructure and AI adoption require practical support for the people most affected
-        by transition—not just boardroom slides:
-      </p>
-      <ul>
-        <li><strong>1. Healthy Environment &amp; Stewardship:</strong> Attention to environmental, public-health, and community safeguards.</li>
-        <li><strong>2. Free AI Education &amp; Tools:</strong> Accessible learning resources for everyday practical use.</li>
-        <li><strong>3. Paid Local Internships &amp; Employment:</strong> Pathways to meaningful local work and skill building.</li>
-        <li><strong>4. Local Innovator Micro-Grants:</strong> Support for community-rooted problem solvers.</li>
-        <li><strong>5. Zero-Cost Human Navigators &amp; 24/7 Tutoring:</strong> Real human guidance and round-the-clock tutoring for aging and learning-curve neighbors.</li>
-      </ul>
+      <div class="container">
+        <span class="eyebrow">Durable Adoption Beyond Slide Decks</span>
+        <h2>5-Pillar Community AI-Transition Dividend</h2>
+        <p class="section-sub">
+          Sustainable AI and infrastructure deployment requires practical support for the households, workers, and communities most affected by rapid transition&mdash;not just boardroom decks.
+        </p>
+        <ul class="clean-list">
+          <li><strong>1. Healthy Environment &amp; Stewardship:</strong> Practical attention to environmental, public-health, watershed, and local community safeguards.</li>
+          <li><strong>2. Free AI Education &amp; Tools:</strong> Accessible, plain-English learning resources and practical tools for everyday work and life.</li>
+          <li><strong>3. Paid Local Internships &amp; Employment:</strong> Pathways to meaningful local roles, technical skill building, and career mobility.</li>
+          <li><strong>4. Local Innovator Micro-Grants:</strong> Targeted support for community-rooted builders solving real local problems.</li>
+          <li><strong>5. Zero-Cost Human Navigators &amp; 24/7 Tutoring:</strong> Real human guidance and round-the-clock tutoring for aging neighbors and anyone navigating steep technology learning curves.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <span class="eyebrow">Direct Answers</span>
+        <h2>Frequently Asked Questions</h2>
+        <p class="section-sub">
+          Straight answers to common questions from engineering, AI, infrastructure, and executive leaders.
+        </p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>We already have internal engineering, legal, safety, and comms teams. Where does ClarosMed fit?</h3>
+            <p>
+              Internal teams are built to execute roadmaps and manage day-to-day operations, which naturally creates institutional blind spots around normalized edge cases and external friction. ClarosMed brings an outside operator lens&mdash;combining enterprise systems scaling with public-health and human-behavior triage&mdash;to surface unmapped failure modes and stakeholder flashpoints early and hand your leads a clear, practical checklist.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Will an external diagnostic slow down our shipping, model release, or build timeline?</h3>
+            <p>
+              No. Multi-week discovery cycles and bloated committee reviews stall velocity. ClarosMed AHOD diagnostics are strictly time-boxed to <strong>24 or 72 hours</strong>, evaluating live decision and system bottlenecks at your pace so leadership can address real risk without putting releases or builds on hold.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>How is engagement scoping and billing handled?</h3>
+            <p>
+              Every engagement starts with a <strong>10-minute scope preview</strong> to confirm whether there is an acute risk or opportunity worth addressing. Scope and pricing are determined upon evaluation with clear, upfront, non-contingent terms&mdash;never tied to votes, permits, approvals, or spin.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>What does &ldquo;independent and non-contingent&rdquo; mean in practice?</h3>
+            <p>
+              ClarosMed never ties fees to regulatory outcomes, municipal votes, or PR spin, and we do not operate as a lobbying or hype shop. You get an unvarnished, evidence-grounded assessment of human, operational, and governance exposure that holds up under scrutiny.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens once a 24-hour or 72-hour diagnostic wraps?</h3>
+            <p>
+              You receive the risk map and sequenced action plan with zero obligation to continue. If your leadership team wants deeper follow-through, Phase 1 independent audits or ongoing retainers can be scoped separately under our Deal-Breaker Charter.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    ClarosMed • Do Better Consulting LLC • Contact: khaleel@clarosmed.org (backup: khaleel@clarosmed.org) • Updated: 2026-11-25 20:37 UTC
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div>
+        <strong>ClarosMed &bull; Do Better Consulting LLC</strong>
+        <span>Khaleel Zughbieh, MPH &mdash; Principal</span>
+      </div>
+      <div>
+        <strong>Direct Contact</strong>
+        <span><a href="mailto:khaleel@clarosmed.org">khaleel@clarosmed.org</a> &bull; <a href="tel:+16073075355">607-307-5355</a></span>
+      </div>
+      <div>
+        <strong>Corridors &amp; Coverage</strong>
+        <span>NY &bull; PA &bull; VA &bull; OH &bull; Enterprise Environments</span>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
